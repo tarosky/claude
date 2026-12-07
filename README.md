@@ -69,6 +69,8 @@ git clone git@github.com:tarosky/claude.git ~/claude-config
 │   │   └── SKILL.md (+ scripts/, references/)
 │   ├── t-wada/
 │   │   └── SKILL.md (+ scripts/, references/)
+│   ├── wp-block-theme/
+│   │   └── SKILL.md (+ scripts/, references/)
 │   ├── wp-build-setup/
 │   │   └── SKILL.md (+ scripts/, references/)
 │   ├── wp-ci-setup/
@@ -112,6 +114,7 @@ git clone git@github.com:tarosky/claude.git ~/claude-config
 | `glotpress-translate` | GlotPress（translate.wordpress.org）からWordPressプラグイン/テーマのPOファイルをダウンロードし、未翻訳文字列をAIで翻訳してインポート用POを出力する。 |
 | `skill-review` | スキルセット棚卸しインタビュー。現在のスキル・興味・経験の変化を対話形式で確認し、~/.claude/CLAUDE.md を更新する。四半期に1回の実施を推奨。 |
 | `t-wada` | t-wadaに着想を得た言語非依存のテストアドバイザー。テスト基盤を診断し、対話形式で改善計画を作成する。 |
+| `wp-block-theme` | WordPressのブロックエディタ(Full Site Editing)を活用したブロックテーマを実装する際のルール集。「ブロックエディタのコア機能を最優先で使う」ことを基本方針とし、テンプレート(templates/parts)、パターン(patterns)、ナビゲーション、クエリループ、レイアウト、theme.json、カスタムフィールド、画像・SVG・背景画像の実装方法など、フロントとエディターの一貫性やユーザーの編集自由度を保つための規約をまとめている。ブロックテーマの新規作成、テンプレート/パターンの実装、theme.jsonの調整、画像や背景・レイアウト・動的コンテンツの扱いを検討するときは必ずこのスキルを参照すること。 |
 | `wp-build-setup` | WordPressプラグインのJS/CSSビルドパイプライン（grab-deps, sass, postcss, @wordpress/scripts等）を診断・セットアップする。 |
 | `wp-ci-setup` | WordPressプラグイン/テーマのGitHub Actionsワークフロー（test.yml、release-drafter、WordPress.org SVN デプロイ または EC2 rsync デプロイ、WPバージョン監視）を診断・セットアップする。 |
 | `wp-i18n-setup` | WordPressプラグインの翻訳基盤を診断・セットアップする。WordPress.org公式プラグインにはGlotPress、それ以外には手動POT/PO/MOワークフローを適用。 |
