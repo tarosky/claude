@@ -1,7 +1,7 @@
 # Tarosky ブランドガイドライン（一次情報）
 
 出典: `タロスカイ株式会社 2021年版コーポレートロゴ`（デザイナー: 高見新）。
-Google Drive フォルダ: https://drive.google.com/drive/folders/1DbrdLaHZpbcnnhmd6ql-qTwbapzzHwdL
+素材は社内の Google Drive にある（フォルダの場所は社内で確認する）。
 （`claude.ai Google Drive` MCP が未接続の場合は、作業前にユーザーへ `/mcp` での認証を依頼する）
 
 ## カラースキーム
