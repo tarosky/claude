@@ -1,7 +1,7 @@
 ---
 name: wp-org-assets
-description: "Taroskyブランドガイドラインに沿って、WordPress.orgプラグイン用のicon.svg・banner-1544x500.jpg・banner-772x250.jpgを作成する。プラグインの新規公開時、またはアイコン/バナー未設置のWP監査Issue対応時に使用する。"
-compatibility: "Chrome DevTools MCP（SVGの正確なレンダリング用）と claude.ai Google Drive MCP（ブランド素材取得用）を使用。ImageMagickは最終的なJPG変換のみに使う。"
+description: "WordPress.orgプラグイン用のicon.svg・banner-1544x500.jpg・banner-772x250.jpgを作成する。最初にどのブランドのプラグインかを確認し、タロスカイならTaroskyブランドガイドラインに、それ以外（顧客・別組織など）はそのブランドの素材に沿って作る。プラグインの新規公開時、またはアイコン/バナー未設置のWP監査Issue対応時に使用する。"
+compatibility: "Chrome DevTools MCP（SVGの正確なレンダリング用）と claude.ai Google Drive MCP（タロスカイのブランド素材取得用）を使用。ImageMagickは最終的なJPG変換のみに使う。"
 ---
 
 # WP.org Assets（icon / banner 生成）
@@ -25,22 +25,41 @@ compatibility: "Chrome DevTools MCP（SVGの正確なレンダリング用）と
 
 **リファレンス（理想形）**: `rich-taxonomy/.claude/wp-org-assets/banner.html` が現時点のバナー最高到達点。新規プラグインのバナーはこれを出発テンプレートとしてコピーし、プラグイン名・タグライン・グロー位置・icon部分だけ差し替える。
 
+## ブランドの決定（最初に必ず行う）
+
+作業に入る前に、どのブランドのプラグインかを決める。以降の「ブランドカラー」「公式ロゴ」は、ここで決めたブランドのものを指す。
+
+1. 対象プロジェクトに `<project>/.claude/wp-org-assets/brand.md` があれば読み、そのブランドで進める（前回決めた内容を引き継ぐ。質問し直さない）
+2. 無ければ、AskUserQuestion で用途を聞く。選択肢は「タロスカイのプラグイン」「それ以外（顧客・別組織・個人など）」。プラグインヘッダーの `Author` や GitHub の組織名から推測できる場合は、推測した方を推奨にする
+3. 決めたブランドを `brand.md` に書いて残す（書式は `references/brand-other.md`）
+
+| 用途 | 一次情報 | 素材の入手 |
+|---|---|---|
+| タロスカイ | `references/brand-guideline.md` | 社内の Google Drive（手順0） |
+| それ以外 | ユーザーから受け取る（`references/brand-other.md`） | ユーザーにファイルの場所を聞く |
+
+**タロスカイ以外のプラグインに、タロスカイのロゴ・配色・`rich-taxonomy` の見た目を流用しない。** 制作者のブランドが混ざると、WordPress.org で誰のプラグインか分からなくなる。
+
 ## デザイン方針（重要・過去のユーザー判断）
 
 このスキルは1回のセッションでの試行錯誤から作られた。以下はユーザーから明示的に確認済みの方針であり、勝手に変えない。
 
-1. **icon.svg はプラグイン固有の機能を表現する。Taroskyの公式ロゴマーク（円形の"目"マーク）をそのまま使い回さない。**
-   理由: `taro-xxx` 系プラグインが多数あり、全部同じロゴアイコンだと見分けがつかなくなるとユーザーが明言している。ブランドカラー（後述）と、ロゴマークに通じる幾何学的な処理（正円、太いストローク、シャープな色分割）は踏襲しつつ、ピクトグラムはプラグインの機能から独自に設計すること。
-2. **banner にはTaroskyの公式ロゴをそのまま使ってよい。** ただし「ロゴ使用時の禁止事項」（配色変更禁止・変形禁止・異なるタイプフェイス禁止・異なるサブタイトル禁止）は厳守。背景色に応じて用意されている白版/黒版などの sanctioned variant をそのまま使う。
+1. **icon.svg はプラグイン固有の機能を表現する。ブランドの公式ロゴマーク（タロスカイなら円形の"目"マーク）をそのまま使い回さない。**
+   理由: 同じ組織のプラグインが多数ある（タロスカイなら `taro-xxx` 系）と、全部同じロゴアイコンだと見分けがつかなくなるとユーザーが明言している。ブランドカラー（後述）と、ロゴマークに通じる幾何学的な処理（正円、太いストローク、シャープな色分割）は踏襲しつつ、ピクトグラムはプラグインの機能から独自に設計すること。
+2. **banner にはブランドの公式ロゴをそのまま使ってよい。** ただしロゴの使用ルールは厳守する（タロスカイなら配色変更禁止・変形禁止・異なるタイプフェイス禁止・異なるサブタイトル禁止）。ロゴが無いブランドでは、ロゴの代わりの文字を作らず、ロゴ無しで組む。背景色に応じて用意されている白版/黒版などの sanctioned variant をそのまま使う。
 3. プラグイン名から機能を早合点しない。`taro-lead-next` は名前から「リード獲得（マーケティング）」を連想したが、実際は「投稿のページネーション（次のページへ誘導するブロック）」だった。**必ず README.md / プラグインヘッダーの Description を読んで実際の機能を確認してから**アイコンのモチーフを決めること。
 4. 兄弟プラグイン（同じ組織の他の `.wordpress-org/icon.svg` 等）を調査し、モチーフが被っていないか確認する。詳細は `references/design-process.md`。
-5. **banner の背景は四辺すべてを純白 `#FFFFFF` にフェードさせる。** WordPress.org のプラグインページは白背景なので、端に少しでも色が残るとバナーが「箱」に見えて浮く（過去に左上→右下の斜めグラデがこの問題を起こした）。背景は白ベース + ブランドブルー `#00A9D9` の柔らかいラジアルグローとし、グローは端の手前で必ず `rgba(...,0)`（= 白）に収束させる。中心を端に寄せる場合は半径を「端までの距離」より小さくすること。**生成後はピクセルで四辺が 255 であることを必ず検算する**（目視で済ませない。手順は `references/rendering.md`）。グローはプラグインの価値を象徴する語（例: rich-taxonomy では "Rich"）の中心に置くと意味が乗る。
+5. **banner の背景は四辺すべてを純白 `#FFFFFF` にフェードさせる。** WordPress.org のプラグインページは白背景なので、端に少しでも色が残るとバナーが「箱」に見えて浮く（過去に左上→右下の斜めグラデがこの問題を起こした）。背景は白ベース + ブランドカラー（タロスカイならブルー `#00A9D9`）の柔らかいラジアルグローとし、グローは端の手前で必ず `rgba(...,0)`（= 白）に収束させる。中心を端に寄せる場合は半径を「端までの距離」より小さくすること。**生成後はピクセルで四辺が 255 であることを必ず検算する**（目視で済ませない。手順は `references/rendering.md`）。グローはプラグインの価値を象徴する語（例: rich-taxonomy では "Rich"）の中心に置くと意味が乗る。
 
 ## 手順
 
 ### 0) ブランド素材の取得
 
-`references/brand-guideline.md` を読み、Taroskyのロゴ・配色・フォント・禁止事項を把握する。素材はGoogle Driveにあり、`claude.ai Google Drive` のMCP連携が必要（未接続なら `/mcp` でユーザーに認証してもらう）。フォルダIDが分かっている場合は `search_files` に `parentId = 'xxx'` を渡して列挙する。
+**タロスカイ以外のブランドの場合は、`references/brand-other.md` の手順で素材を集め、手順1へ進む。** 以下はタロスカイの場合。
+
+`references/brand-guideline.md` を読み、Taroskyのロゴ・配色・フォント・禁止事項を把握する。素材は社内の共有ドライブにあり、`claude.ai Google Drive` のMCP連携が必要（未接続なら `/mcp` でユーザーに認証してもらう）。
+
+素材フォルダはファイル名で探す。`search_files` で `title contains 'TaroskyCorporateLogoDocument'` を検索し、ヒットしたPDFの `parentId` を素材フォルダとする。同じPDFが複数のフォルダにある場合は、`parentId = '<候補>'` で中身を列挙し、`svg` フォルダを含む方を使う。決まらなければユーザーに聞く。見つからない場合は、共有ドライブへのアクセス権が無い可能性が高いので、ユーザーに確認する。
 
 必要なファイル:
 - `mark_rgb.svg`（円形ロゴマーク、カラー版） — 配色・幾何学処理の参考にする（icon.svgに直接転用はしない。方針1参照）
@@ -69,7 +88,7 @@ README.md、プラグイン本体のヘッダーコメント（Description）を
 
 ### 5) banner を HTML + Chrome DevTools MCP でレンダリングする
 
-banner はテキスト（プラグイン名・タグライン）とロゴを含むため、SVG単体よりHTMLで組んでChromeでスクリーンショットする方が扱いやすい。**新規なら `rich-taxonomy/.claude/wp-org-assets/banner.html` をコピーして `<project>/.claude/wp-org-assets/banner.html` を作り、そこを直接編集する**（スクラッチで作って捨てない。上記「成果物ソースの永続化」参照）。フォントは購入フォント（Futura PT Heavy / 凸版文久見出しゴシック StdN EB）が無い前提で、システムフォントの近似（例: `Avenir Next` Heavy、`Hiragino Sans` W8）で代替してよい—ただし**公式ロゴ自体のタイプフェイスは変更しない**（ロゴはSVGそのまま埋め込む。文字はプラグイン名・タグラインなどロゴ以外の部分にのみ使う）。手順は `references/rendering.md`。
+banner はテキスト（プラグイン名・タグライン）とロゴを含むため、SVG単体よりHTMLで組んでChromeでスクリーンショットする方が扱いやすい。**新規なら `rich-taxonomy/.claude/wp-org-assets/banner.html` をコピーして `<project>/.claude/wp-org-assets/banner.html` を作り、そこを直接編集する**（スクラッチで作って捨てない。上記「成果物ソースの永続化」参照）。タロスカイ以外のブランドでは、このテンプレートはレイアウトの参考に留め、ロゴ・配色・フォントはすべて `brand.md` のものに差し替える。タロスカイのフォントは購入フォント（Futura PT Heavy / 凸版文久見出しゴシック StdN EB）が無い前提で、システムフォントの近似（例: `Avenir Next` Heavy、`Hiragino Sans` W8）で代替してよい—ただし**公式ロゴ自体のタイプフェイスは変更しない**（ロゴはSVGそのまま埋め込む。文字はプラグイン名・タグラインなどロゴ以外の部分にのみ使う）。手順は `references/rendering.md`。
 
 ### 6) JPG化・772x250の生成
 
@@ -108,15 +127,17 @@ open -a Preview icon-preview.png banner-1544x500.jpg banner-772x250.jpg
 - `.distignore` の `.wordpress-org` 表記（ハイフン）を確認・修正。あわせて `.claude` が `.distignore` に含まれている（= 配布物から除外される）ことも確認
 - レンダリング中間物（`banner-1544x500.png` 等の使い捨て）はスクラッチディレクトリで作業し、コミット前に削除する。**ただし `banner.html` は成果物ソースなので削除せず `.claude/wp-org-assets/` に残す**
 - **必ずフィーチャーブランチで作業する（mainに直接コミットしない）**
-- コミットメッセージは `git cc-commit "..."` を使う（Tarosky/ユーザー標準のCo-Authored-Byエイリアス）
+- コミットはそのリポジトリとユーザーのコミット規約に従う（共同作成者のトレーラーなど）。規約が分からなければ普通の `git commit` でよい
+- `brand.md` もバナーソースと一緒にコミットする
 - PR作成やマージは明示的に指示されるまで行わない
 
 ## 参照ドキュメント
 
 - `references/brand-guideline.md` — Taroskyブランドの一次情報（色・フォント・禁止事項・Drive内ファイル一覧）
+- `references/brand-other.md` — タロスカイ以外のブランドで素材を集める手順と `brand.md` の書式
 - `references/rendering.md` — Chrome DevTools MCPでのSVG/HTMLレンダリング手順とハマりどころ
 - `references/design-process.md` — 兄弟プラグインとのモチーフ重複調査、機能からピクトグラムを設計する考え方
-- `rich-taxonomy/.claude/wp-org-assets/banner.html` — **リファレンス（理想形）バナーのマスターソース**。新規バナーはここから複製して差し替える
+- `rich-taxonomy/.claude/wp-org-assets/banner.html` — **リファレンス（理想形）バナーのマスターソース**（タロスカイのブランド）。新規バナーはここから複製して差し替える
 
 ## 関連スキル
 

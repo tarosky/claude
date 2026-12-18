@@ -26,7 +26,7 @@ compatibility: "Any set of git repositories. Requires git, gh (GitHub CLI). Word
 1. **既存のローカルリポジトリを一切変更しない。** 全作業はワークスペースへ新規クローンしたコピー上で行う。
 2. **適用（ステップ6）は 1リポジトリずつ、差分プレビュー → 明示承認 → PR** の順で進める。まとめて自動 push しない。
 3. commit 前に必ず現在ブランチを確認し、**default ブランチ（main/master）では commit しない**。作業ブランチを切る。
-4. commit は `git cc-commit "..."` を使う（Co-authored-by が自動付与される）。
+4. commit はそのリポジトリとユーザーのコミット規約に従う（共同作成者のトレーラーなど）。規約が分からなければ普通の `git commit` でよい。
 5. WordPress 関連の変更は **GPL 2.0以降** を遵守する。
 6. 調査（ステップ4）のサブエージェントは **read-only**。書き込みは適用フェーズ（ステップ6）でのみ行う。
 
@@ -143,9 +143,9 @@ git --no-pager diff
 ユーザーが承認したら:
 
 ```bash
-# 6-4. commit（Co-authored-by 自動付与）
+# 6-4. commit（ユーザーのコミット規約があればそれに従う）
 git add -A
-git cc-commit "chore: <theme> を横断標準に合わせる"
+git commit -m "chore: <theme> を横断標準に合わせる"
 
 # 6-5. push
 git push -u origin chore/apply-<theme>
