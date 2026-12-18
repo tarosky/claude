@@ -63,7 +63,11 @@ git clone git@github.com:tarosky/claude.git ~/claude-config
 │   │   └── SKILL.md (+ scripts/, references/)
 │   ├── gas-automation/
 │   │   └── SKILL.md (+ scripts/, references/)
+│   ├── gha-actions-upgrade/
+│   │   └── SKILL.md (+ scripts/, references/)
 │   ├── glotpress-translate/
+│   │   └── SKILL.md (+ scripts/, references/)
+│   ├── node-build-upgrade/
 │   │   └── SKILL.md (+ scripts/, references/)
 │   ├── skill-review/
 │   │   └── SKILL.md (+ scripts/, references/)
@@ -111,7 +115,9 @@ git clone git@github.com:tarosky/claude.git ~/claude-config
 | `blog-eyecatch` | Maintic（ja.wpplatform.maintic.com）のブログ記事タイトルから、アイキャッチ画像(1600x900)とog:image(1200x630)を生成する。記事タイトル一覧が確定した後のバッチ生成、または既存記事のog:image差し替えに使用する。 |
 | `codex-review` | Codex CLI（OpenAI）に作業中の差分を読み取り専用でレビューさせ、別系統のモデルによるセカンドオピニオンを得る。指摘はClaudeが1件ずつ根拠を確かめて「採用／却下／要確認」に分け、採用分だけ直す（再レビューはしない）。PR作成前のレビュー、「Codexに見てもらって」「セカンドオピニオンがほしい」ときに使用する。 |
 | `gas-automation` | Google Apps Script（GAS）とスプレッドシート/Gmailで社内自動化ツールを作る。空のディレクトリから対話で進め、ノーコーダーでも環境確認・利用形態の決定・コード作成・トリガー設定・引き継ぎ用READMEまで整えられる。「シートを自動で集計したい」「メールを自動で処理したい」「定期的に通知したい」など社内の小さな自動化を作りたいときに使用する。 |
+| `gha-actions-upgrade` | GitHub Actions の action を Node 24 で動くバージョンに更新し、アーカイブ済みの action を置き換えて PR を作る。ビルドの Node（node-version）は変えない。更新した workflow がどこで検証できるか（PR／マージ後／手動実行／リリース時）を PR に明記する。「Node.js 20 is deprecated」の警告を消したい、古い action を一括で更新したいときに使用する。 |
 | `glotpress-translate` | GlotPress（translate.wordpress.org）からWordPressプラグイン/テーマのPOファイルをダウンロードし、未翻訳文字列をAIで翻訳してインポート用POを出力する。 |
+| `node-build-upgrade` | 既存リポジトリの JS/CSS ビルドを Node 24 で動くようにする。変更前のビルド結果を保存し、依存パッケージを更新し、変更前後の CSS を宣言単位で比較し、リリース zip の中身まで確認する。gulp / webpack 4 / node-sass など古いビルド構成のテーマ・プラグインを Node 24 に上げたいとき、ビルドの Node が未指定のリポジトリに Node を指定したいときに使用する。 |
 | `skill-review` | スキルセット棚卸しインタビュー。現在のスキル・興味・経験の変化を対話形式で確認し、~/.claude/CLAUDE.md を更新する。四半期に1回の実施を推奨。 |
 | `t-wada` | t-wadaに着想を得た言語非依存のテストアドバイザー。テスト基盤を診断し、対話形式で改善計画を作成する。 |
 | `taro-wp-block-theme` | WordPressのブロックエディタ(Full Site Editing)を活用したブロックテーマを実装する際のルール集。「ブロックエディタのコア機能を最優先で使う」ことを基本方針とし、テンプレート(templates/parts)、パターン(patterns)、ナビゲーション、クエリループ、レイアウト、theme.json、カスタムフィールド、画像・SVG・背景画像の実装方法など、フロントとエディターの一貫性やユーザーの編集自由度を保つための規約をまとめている。ブロックテーマの新規作成、テンプレート/パターンの実装、theme.jsonの調整、画像や背景・レイアウト・動的コンテンツの扱いを検討するときは必ずこのスキルを参照すること。 |
